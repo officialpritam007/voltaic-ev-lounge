@@ -90,6 +90,41 @@ footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}footer
 @media(max-width:860px){.hero-grid,.story,.config,.modal .box{grid-template-columns:1fr}.nav nav{display:none}.hero-card{left:12px}
 .story img{height:340px}footer.site .cols{grid-template-columns:1fr}.stickybar{display:flex}body{padding-bottom:84px}.ring{width:230px;height:330px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* edition-ii-2026-12-26 */
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nav nav a{position:relative;padding-bottom:4px}
+.nav nav a.act{color:var(--acc)}
+.nav nav a.act:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);border-radius:2px}
+.card img{cursor:zoom-in}
+.cmpbtn{position:absolute;top:14px;left:14px;z-index:3;border:1px solid #0003;background:#fffdf8e6;color:var(--ink);border-radius:999px;padding:10px 14px;cursor:pointer;font:700 10px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
+.cmpbtn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#cmptray{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:110;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 12px 10px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 24px 50px #0007;opacity:0;pointer-events:none;transition:.4s;max-width:94vw;font:12px Helvetica,Arial,sans-serif;letter-spacing:.06em}
+#cmptray.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#cmptray b{white-space:nowrap}
+html,body{overflow-x:clip}
+.toast{bottom:168px}
+#cmptray button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:700 11px Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#cmpgo{background:var(--acc);color:#fff}
+#cmpclear{background:transparent;color:var(--bg);border:1px solid #fff5!important}
+#cmpmodal{position:fixed;inset:0;z-index:130;display:none;place-items:center;padding:16px}
+#cmpmodal.open{display:grid}
+#cmpmodal .cmpbox{background:var(--bg);color:var(--ink);border-radius:26px;width:min(1080px,100%);max-height:92vh;overflow:auto;padding:34px;position:relative;z-index:2;box-shadow:0 40px 90px #0007}
+#cmpmodal h2{font-size:clamp(28px,4vw,44px);margin:8px 0 24px}
+.cmpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cmpcol{border:1px solid #0002;border-radius:20px;overflow:hidden;background:#fff7;display:flex;flex-direction:column}
+.cmpcol img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.cmpcol .cbd{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cmpcol h3{font-size:22px;font-weight:400}
+.cmpcol p{line-height:1.6;opacity:.82;font-size:14px;flex:1}
+.cmpcol .add{align-self:flex-start}
+#cmpclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #0003;background:transparent;cursor:pointer;font-size:16px;color:var(--ink)}
+.mnav{display:flex;gap:10px;margin-top:20px}
+.mnav button{width:46px;height:46px;border-radius:50%;border:1px solid #0004;background:transparent;cursor:pointer;font-size:17px;color:var(--ink);transition:.3s}
+.mnav button:hover{border-color:var(--acc);color:var(--acc)}
+#copysummary{margin-top:16px}
+@media(max-width:860px){.cmpgrid{grid-template-columns:1fr}#cmpmodal .cmpbox{padding:24px 18px}#cmptray{bottom:92px;padding-left:16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#cmptray,.cmpbtn{transition:none}}
 </style></head><body>
 <div id="progress"></div><div class="announce">Electric vehicle lounge and charging &middot; Private appointments now open</div>
 <header class="nav"><a class="wordmark" href="#top">VOLTAIC</a><nav><a href="#collection">Collection</a><a href="#story">Story</a><a href="#options">Options</a><a href="#reserve-sec">Reserve</a></nav>
@@ -215,5 +250,148 @@ rw.addEventListener('pointerup',()=>dragging=false);rw.addEventListener('pointer
 setInterval(()=>{if(!dragging){angle-=.14;setRing()}},30);setRing();
 addEventListener('scroll',()=>{const y=scrollY;$$('.orb').forEach((o,i)=>o.style.transform=`translateY(${y*(0.05+i*0.04)}px)`)},{passive:true});
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';$('#topbtn').classList.toggle('on',h.scrollTop>700)},{passive:true});$('#topbtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});render();drawBag();calc();
+</script>
+<script>
+/* edition-ii-2026-12-26 */
+(function(){
+var announce=document.querySelector('.announce');
+if(announce&&announce.textContent.indexOf('Edition II')<0)announce.textContent=announce.textContent.trim()+' \u00b7 Edition II';
+var toastEl=document.querySelector('#toast');
+if(toastEl){toastEl.setAttribute('aria-live','polite');toastEl.setAttribute('role','status')}
+
+/* active section in navigation */
+var navLinks=[].slice.call(document.querySelectorAll('.nav nav a'));
+if('IntersectionObserver' in window&&navLinks.length){
+ var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)})}
+ })},{rootMargin:'-38% 0px -55% 0px'});
+ ['collection','story','options','reserve-sec'].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
+}
+
+/* compare studio: up to three pieces, side by side */
+var compare=[];
+var tray=document.createElement('div');tray.id='cmptray';
+tray.innerHTML='<b id="cmpnames"></b><button type="button" id="cmpgo">Compare</button><button type="button" id="cmpclear">Clear</button>';
+document.body.appendChild(tray);
+var cmpModal=document.createElement('div');cmpModal.id='cmpmodal';cmpModal.setAttribute('role','dialog');cmpModal.setAttribute('aria-label','Compare selected pieces');
+cmpModal.innerHTML='<div class="cmpbox"><button type="button" id="cmpclose" aria-label="Close comparison">\u2715</button><span class="tag">Compare studio</span><h2>Side by <em>side.</em></h2><div class="cmpgrid" id="cmpgrid"></div></div>';
+document.body.appendChild(cmpModal);
+function drawTray(){
+ tray.classList.toggle('on',compare.length>0);
+ var label=document.querySelector('#cmpnames');
+ label.textContent=compare.length+(compare.length===1?' piece':' pieces')+' selected';
+ label.title=compare.map(function(id){return PRODUCTS[id].name}).join(', ');
+ document.querySelectorAll('.cmpbtn').forEach(function(b){
+  var on=compare.indexOf(+b.dataset.cmp)>=0;
+  b.classList.toggle('on',on);b.textContent=on?'In compare':'Compare';
+  b.setAttribute('aria-pressed',on?'true':'false');
+ });
+}
+function toggleCompare(id){
+ var i=compare.indexOf(id);
+ if(i>=0){compare.splice(i,1);toast(PRODUCTS[id].name+' removed from compare')}
+ else if(compare.length>=3){toast('Compare holds three pieces. Remove one to add another.');return}
+ else{compare.push(id);toast(PRODUCTS[id].name+' added to compare ('+compare.length+' of 3)')}
+ drawTray();
+}
+function openCompare(){
+ if(compare.length<2){toast('Choose at least two pieces to compare side by side.');return}
+ document.querySelector('#cmpgrid').innerHTML=compare.map(function(id){var p=PRODUCTS[id];
+  return '<article class="cmpcol"><img src="'+p.img+'" alt="'+p.name+'"><div class="cbd"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><span class="price">'+money(p.price)+'</span><button class="add" type="button" data-cmpadd="'+p.id+'">Add to bag</button></div></article>';
+ }).join('');
+ document.querySelectorAll('[data-cmpadd]').forEach(function(b){b.onclick=function(){
+  bag[b.dataset.cmpadd]=(bag[b.dataset.cmpadd]||0)+1;drawBag();
+  toast(PRODUCTS[b.dataset.cmpadd].name+' added to your bag');
+ }});
+ cmpModal.classList.add('open');document.querySelector('#scrim').classList.add('on');
+}
+function closeCompare(){
+ cmpModal.classList.remove('open');
+ if(!document.querySelector('#drawer').classList.contains('open')&&!document.querySelector('#modal').classList.contains('open'))
+  document.querySelector('#scrim').classList.remove('on');
+}
+document.querySelector('#cmpgo').onclick=openCompare;
+document.querySelector('#cmpclear').onclick=function(){compare=[];drawTray();toast('Compare cleared')};
+document.querySelector('#cmpclose').onclick=closeCompare;
+cmpModal.addEventListener('click',function(e){if(e.target===cmpModal)closeCompare()});
+
+/* card controls survive catalogue re-renders */
+function decorate(){
+ document.querySelectorAll('.card').forEach(function(card){
+  var view=card.querySelector('[data-v]');if(!view)return;
+  var id=+view.dataset.v;
+  if(!card.querySelector('.cmpbtn')){
+   var b=document.createElement('button');b.type='button';b.className='cmpbtn';b.dataset.cmp=id;
+   b.setAttribute('aria-label','Compare '+PRODUCTS[id].name);
+   b.onclick=function(){toggleCompare(id)};
+   card.appendChild(b);
+  }
+  var img=card.querySelector('img');
+  if(img&&!img.dataset.qv){img.dataset.qv='1';img.title='Quick view';
+   img.addEventListener('click',function(){view.click()})}
+ });
+ drawTray();
+}
+decorate();
+var grid=document.querySelector('#grid');
+if(grid&&window.MutationObserver){new MutationObserver(decorate).observe(grid,{childList:true})}
+
+/* quick-view previous / next, keyboard and swipe */
+var modal=document.querySelector('#modal');
+var firstImg=document.querySelector('#mimg');
+if(firstImg&&!firstImg.getAttribute('src')){firstImg.src=PRODUCTS[0].img;firstImg.alt=PRODUCTS[0].name}
+function currentIndex(){var n=(document.querySelector('#mname')||{}).textContent;
+ for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].name===n)return i}return 0}
+function show(i){var p=PRODUCTS[(i+PRODUCTS.length)%PRODUCTS.length];
+ var img=document.querySelector('#mimg');img.src=p.img;img.alt=p.name;
+ document.querySelector('#mtag').textContent=p.cat;
+ document.querySelector('#mname').textContent=p.name;
+ document.querySelector('#mdesc').textContent=p.desc;
+ document.querySelector('#mprice').textContent=money(p.price);
+ document.querySelector('#madd').onclick=function(){bag[p.id]=(bag[p.id]||0)+1;drawBag();closeModal();toast(p.name+' added to your bag')};}
+if(modal){
+ var nav=document.createElement('div');nav.className='mnav';
+ nav.innerHTML='<button type="button" aria-label="Previous piece">\u2190</button><button type="button" aria-label="Next piece">\u2192</button>';
+ (modal.querySelector('.bd')||modal).appendChild(nav);
+ nav.children[0].onclick=function(){show(currentIndex()-1)};
+ nav.children[1].onclick=function(){show(currentIndex()+1)};
+ var touchX=null,mimg=document.querySelector('#mimg');
+ if(mimg){
+  mimg.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX},{passive:true});
+  mimg.addEventListener('touchend',function(e){
+   if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+   if(Math.abs(dx)>48)show(currentIndex()+(dx<0?1:-1));
+  },{passive:true});
+ }
+ addEventListener('keydown',function(e){
+  if(cmpModal.classList.contains('open')&&e.key==='Escape'){closeCompare();return}
+  if(modal.classList.contains('open')){
+   if(e.key==='ArrowLeft')show(currentIndex()-1);
+   if(e.key==='ArrowRight')show(currentIndex()+1);
+  }
+ });
+ var scrim=document.querySelector('#scrim');
+ if(scrim)scrim.addEventListener('click',closeCompare);
+}
+
+/* copy the configurator enquiry summary */
+var summary=document.querySelector('#csummary'),total=document.querySelector('#ctotal');
+if(summary&&total&&!document.querySelector('#copysummary')){
+ var copyBtn=document.createElement('button');
+ copyBtn.type='button';copyBtn.id='copysummary';copyBtn.className='btn ghost';
+ copyBtn.textContent='Copy enquiry summary';
+ summary.parentNode.insertBefore(copyBtn,summary.nextSibling);
+ copyBtn.onclick=function(){
+  var text=summary.textContent.trim()+' Total: '+total.textContent.trim()+'.';
+  function done(){toast('Enquiry summary copied. Paste it into any message.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(done,function(){toast(text)});
+  }else{
+   var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+   ta.select();try{document.execCommand('copy');done()}catch(e){toast(text)}ta.remove();
+  }
+ };
+}
+})();
 </script>
 </body></html>

@@ -24,3 +24,7 @@ A complete, sell-ready luxury website for a electric vehicle lounge and charging
 ## Notes
 
 Prices, statistics and client words are sample content for demonstration and should be replaced with the owner's real details before launch.
+
+## Edition II
+
+A compare studio for viewing up to three pieces side by side with photographs, prices and add-to-bag, quick-view previous and next navigation with keyboard arrows and swipe, a copy-enquiry-summary button on the live configurator, active-section navigation highlighting and visible focus states. Fully responsive, with embedded photographic imagery and no build step: open `index.html` in any modern browser.
